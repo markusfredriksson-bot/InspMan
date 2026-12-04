@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Broinspektion</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+  <div id="status" class="status">Söker GPS-position…</div>
+  <div id="hint" class="status hint" style="display:none"></div>
+  <button id="btn-cancel-calib" class="cancel-calib">Avbryt kalibrering</button>
+  <div class="controls">
+    <button id="btn-camera" class="fab camera" title="Ta foto" aria-label="Ta foto">📷</button>
+    <button id="btn-drawing" class="fab" title="Ritning" aria-label="Ritning">▦</button>
+    <button id="btn-follow" class="fab active" title="Följ min position" aria-label="Följ min position">◎</button>
+  </div>
+  <input id="pdf-input" type="file" accept="application/pdf,.pdf" hidden>
+  <div id="drawing-panel" class="panel">
+    <div class="panel-head"><b>Ritning</b><button id="btn-close-panel" class="x" aria-label="Stäng">✕</button></div>
+    <label class="row"><input type="checkbox" id="visible" checked> Visa ritningen</label>
+    <label class="row" style="display:none">Sida <select id="page"></select></label>
+    <button id="btn-calibrate" class="primary">Kalibrera med två punkter</button>
+    <div class="row-label">Genomskinlighet</div>
+    <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.6">
+    <div class="row-label">Vridning <span id="rot-val">0°</span></div>
+    <input type="range" id="rot" min="-180" max="180" step="0.1" value="0">
+    <div class="row-label">Skala <span id="scale-val">0 %</span></div>
+    <input type="range" id="scale" min="-100" max="100" step="0.1" value="0">
+    <div class="buttons">
+      <button id="btn-reset-sliders">Nollställ reglage</button>
+      <button id="btn-move">Flytta till kartans mitt</button>
+    </div>
+    <div class="buttons">
+      <button id="btn-new-pdf">Byt PDF</button>
+      <button id="btn-remove" class="danger">Ta bort</button>
+    </div>
+  </div>
+  <button id="btn-cancel-pick" class="cancel-calib cancel-pick">Avbryt</button>
+  <input id="cam-input" type="file" accept="image/*" capture="environment" hidden>
+  <input id="add-photo-input" type="file" accept="image/*" multiple hidden>
+  <div id="obs-panel" class="panel">
+    <div class="panel-head"><b id="obs-title">Observation</b><button id="btn-obs-close" class="x" aria-label="Stäng">✕</button></div>
+    <div id="obs-thumbs" class="thumbs"></div>
+    <button id="btn-obs-add">+ Lägg till foto</button>
+    <textarea id="obs-note" rows="3" placeholder="Anteckning, t.ex. skada, läge, åtgärd…"></textarea>
+    <div class="row-label">Position</div>
+    <div id="obs-pos" class="pos"></div>
+    <div class="buttons">
+      <button id="btn-obs-pick">Välj på kartan</button>
+      <button id="btn-obs-gps">Använd GPS</button>
+    </div>
+    <button id="btn-obs-save" class="primary">Spara</button>
+    <button id="btn-obs-delete" class="danger">Ta bort observation</button>
+  </div>
+  <div id="viewer" class="viewer"><img id="viewer-img" alt=""></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+  <script src="drawing.js"></script>
+  <script src="photos.js"></script>
+</body>
+</html>

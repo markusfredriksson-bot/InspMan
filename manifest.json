@@ -1,0 +1,9 @@
+{
+  "name": "Broinspektion",
+  "short_name": "Broinspektion",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f3a5f",
+  "icons": []
+}

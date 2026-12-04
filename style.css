@@ -1,0 +1,83 @@
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, sans-serif; }
+#map { position: absolute; inset: 0; }
+.status {
+  position: absolute; z-index: 1000; left: 50%; transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top) + 10px);
+  background: rgba(255,255,255,.95); padding: 6px 12px; border-radius: 16px;
+  font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.3); white-space: nowrap;
+}
+.status.error { background: #ffe0e0; color: #900; }
+.controls {
+  position: absolute; z-index: 1000; right: 12px;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.fab {
+  width: 52px; height: 52px; border-radius: 50%; border: none;
+  background: #fff; color: #555; font-size: 26px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.fab.active { color: #1a73e8; }
+.me-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: #1a73e8;
+  border: 3px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,.5); box-sizing: border-box;
+}
+
+/* Ritning */
+.drawing-overlay {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0;
+  pointer-events: none; max-width: none !important; user-select: none;
+}
+.hint { top: calc(env(safe-area-inset-top) + 48px); white-space: normal; max-width: 90vw; text-align: center; background: #1f3a5f; color: #fff; }
+.cancel-calib {
+  display: none; position: absolute; z-index: 1000; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  padding: 12px 18px; border-radius: 24px; border: none; background: #fff; font-size: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.35);
+}
+.calibrating .cancel-calib { display: block; }
+.calibrating #map { cursor: crosshair; }
+.panel {
+  position: absolute; z-index: 1100; left: 0; right: 0; bottom: 0;
+  background: #fff; border-radius: 16px 16px 0 0; box-shadow: 0 -2px 10px rgba(0,0,0,.3);
+  padding: 12px 16px calc(env(safe-area-inset-bottom) + 16px);
+  transform: translateY(110%); transition: transform .2s; max-height: 70vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.panel.open { transform: none; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
+.panel .x { border: none; background: none; font-size: 20px; padding: 4px 8px; }
+.panel .row { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.panel .row-label { font-size: 14px; color: #444; display: flex; justify-content: space-between; margin-top: 4px; }
+.panel input[type=range] { width: 100%; }
+.panel button { padding: 10px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; background: #f6f6f6; }
+.panel button.primary { background: #1a73e8; color: #fff; border: none; }
+.panel button.danger { color: #c00; }
+.panel .buttons { display: flex; gap: 8px; } .panel .buttons button { flex: 1; }
+
+/* Foton / observationer */
+.fab.camera { width: 64px; height: 64px; font-size: 30px; background: #1a73e8; }
+.obs-marker {
+  width: 30px; height: 30px; border-radius: 50%; background: #e8710a; color: #fff;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.5); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; font: bold 13px system-ui; position: relative;
+}
+.obs-marker.sel { background: #d93025; transform: scale(1.2); }
+.obs-marker span {
+  position: absolute; right: -8px; top: -8px; background: #1f3a5f; border-radius: 8px;
+  font-size: 10px; padding: 1px 4px; border: 1px solid #fff;
+}
+.cancel-pick { display: none; }
+.picking .cancel-pick { display: block; }
+.picking #map { cursor: crosshair; }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+.thumb { position: relative; flex: none; }
+.thumb img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; display: block; }
+.thumb-del {
+  position: absolute; top: 2px; right: 2px; padding: 0 !important; width: 24px; height: 24px;
+  border-radius: 50% !important; background: rgba(0,0,0,.6) !important; color: #fff; border: none !important; font-size: 12px !important;
+}
+.panel textarea { font: 16px system-ui; padding: 8px; border: 1px solid #ccc; border-radius: 8px; resize: vertical; }
+.pos { font-size: 14px; } .pos.warn { color: #b06000; }
+.viewer { display: none; position: fixed; inset: 0; z-index: 2000; background: #000; align-items: center; justify-content: center; }
+.viewer.open { display: flex; } .viewer img { max-width: 100%; max-height: 100%; }
