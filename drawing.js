@@ -3,7 +3,7 @@
 //   z = A·w + B,  där w = u − i·v  (v vänds så att y pekar norrut), A och B är komplexa tal.
 // |A| = meter per ritningspixel (i Mercator), arg(A) = vridning.
 (() => {
-  const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  const PDFJS = new URL('lib/', location.href).href;
   const MAX_PX = 4096; // tak för bildstorlek (iOS klarar inte enorma canvas)
   const map = window.map, crs = L.CRS.EPSG3857;
 

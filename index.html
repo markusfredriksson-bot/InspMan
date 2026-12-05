@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1f3a5f">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Broinspektion</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="InspMan">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>InspMan</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="lib/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,10 +64,15 @@
     <button id="btn-obs-delete" class="danger">Ta bort observation</button>
   </div>
   <div id="viewer" class="viewer"><img id="viewer-img" alt=""></div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="lib/leaflet.js"></script>
   <script src="db.js"></script>
   <script src="app.js"></script>
   <script src="drawing.js"></script>
   <script src="photos.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    // Be webbläsaren att inte rensa lagrade foton och ritningar
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  </script>
 </body>
 </html>
